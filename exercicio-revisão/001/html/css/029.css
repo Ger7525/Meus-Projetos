@@ -1,0 +1,353 @@
+@charset 'UTF-8';
+
+:root {
+  /* ==========================================
+     1. ESTRUTURA GERAL DA PÁGINA (BACKGROUNDS)
+     ========================================== */
+  --cor-fundo-pagina: #F8FAFC;        /* Branco suave / cinza gelo para o fundo principal do site */
+  --cor-fundo-container: #FFFFFF;     /* Branco puro para destacar cards, seções e modais */
+  --cor-fundo-secundario: #EBF3FF;    /* Azul bem claro para destacar seções especiais ou avisos */
+
+  /* ==========================================
+     2. CABEÇALHO E RODAPÉ (HEADER & FOOTER)
+     ========================================== */
+  --cor-fundo-cabecalho: #0A0E17;     /* Preto profundo para dar elegância e destaque ao topo */
+  --cor-fundo-rodape: #05080E;        /* Preto ainda mais escuro para fechar a base do site */
+  --cor-texto-cabecalho: #FFFFFF;     /* Branco para os menus e títulos do cabeçalho */
+  --cor-texto-rodape: #94A3B8;        /* Cinza claro para links e copyright do rodapé */
+
+  /* ==========================================
+     3. TIPOGRAFIA (TEXTOS E TÍTULOS)
+     ========================================== */
+  --cor-texto-titulo: #0B0F19;        /* Preto bem escuro para legibilidade máxima em títulos */
+  --cor-texto-corpo: #1E293B;         /* Preto suave / grafite para leitura confortável do texto */
+  --cor-texto-suave: #64748B;         /* Tom neutro para datas, legendas e subtítulos */
+  --cor-texto-invertido: #FFFFFF;     /* Branco para usar sobre fundos escuros ou azul */
+
+  /* ==========================================
+     4. ELEMENTOS INTERATIVOS (BOTÕES E LINKS)
+     ========================================== */
+  --cor-azul-principal: #0066FF;      /* Azul vibrante para botões primários e chamadas de ação (CTA) */
+  --cor-azul-hover: #0052CC;          /* Azul mais escuro para o efeito de passar o mouse (hover) */
+  --cor-azul-ativo: #003D99;          /* Azul profundo para quando o botão for clicado */
+  --cor-link: #0066FF;                /* Cor padrão de links no meio do texto */
+  --cor-link-hover: #0044B3;          /* Cor do link ao passar o mouse */
+
+  /* ==========================================
+     5. BORDAS, DIVISÓRIAS E DETALHES
+     ========================================== */
+  --cor-borda-suave: #E2E8F0;         /* Linha discreta para separar cards ou tabelas */
+  --cor-borda-destaque: #0066FF;      /* Borda azul para inputs focados ou cards selecionados */
+  --cor-sombra: rgba(11, 15, 25, 0.08); /* Sombra suave preta para dar profundidade aos cards */
+}
+*{
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+body{
+   background-color: var(--cor-fundo-pagina);
+   color: var(--cor-texto-corpo);
+   font-family: Arial, Helvetica, sans-serif;
+   font-size: 1em;
+   line-height: 1.8em;
+}
+header{
+   background-color:black;
+   padding: 30px 0;
+   display: flex;
+   gap: 20px;
+   flex-flow: column ;
+   justify-content: center;
+   align-items: center;
+   align-content: center;
+   border-bottom: 2px solid var(--cor-borda-suave);
+}
+/*configurações gerais*/
+h2, h3{
+   color:var(--cor-texto-titulo);
+   padding:10px;
+   font-size: 1.5em;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+p{
+   padding: 10px;
+   font-size: 0.8em;
+}
+ul, a{
+   list-style: none;
+   text-decoration: none;
+}
+a:link{
+   color: var(--cor-texto-invertido);
+   background-color: var(--cor-link);
+   padding: 8px 16px;
+   border-radius: 5px;
+   border: 1px solid var(--cor-borda-suave);
+   font-weight: bold;
+   transition: all 0.3s ease;
+}
+a:hover{
+   background-color: var(--cor-link-hover);
+}
+header #logo{
+   width: 300px;
+  
+}
+header #logo img{
+   width: 100%;
+}
+#texto h1{
+   text-align: center;
+   font-size: 1.5em;
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+#texto .destaque{
+   color: white;
+}
+#texto p{
+   text-align: center;
+   font-style: italic;
+   color: white;
+   padding: 10px;
+}
+/*navegação*/
+#nav-menu ul{
+   margin: 20px 5px;
+   display: flex;
+   gap:10px ;
+   flex-flow: row wrap;
+   justify-content: center;
+   align-items: center;
+   align-content: center;
+   
+}
+/*conteúdo principal*/
+#container{
+   background-color: var(--cor-fundo-container);
+   display: grid;
+   gap: 10px;
+   grid-template-columns: 1fr;
+   grid-template-areas: 'left' 'central' 'right';
+   justify-content: center;
+}
+/*menu left*/
+#container-menu-left{
+   grid-area: left;
+   margin: 0px auto;
+   padding: 10px;
+   border-radius: 5px;
+   background-color: var(--cor-fundo-secundario);
+}
+#container-menu-left ul{
+  
+   display: flex;
+   gap: 10px;
+   flex-flow: row wrap;
+   justify-content:center;
+   align-items: center;
+   align-content: center;
+   
+}
+/*Containe central*/
+#container-principal{
+   margin: 0 auto;
+   padding: 20px;
+   grid-area: central;
+   display: grid;
+   gap: 10px;
+   grid-template-columns: repeat(1, 1fr);
+   justify-content: center;
+   align-items: center;
+   border-radius: 5px;
+   background-color: var(--cor-fundo-secundario);
+}
+.box-principal{
+   background-color: var(--cor-fundo-container);
+   border: 1px solid var(--cor-borda-destaque);
+   border-radius: 5px;
+   display: flex;
+   gap:10px;
+   flex-flow:column
+
+
+}
+.box-principal h2{
+   font-size: 1.3em;
+   text-align: center;
+}
+.box-principal p{
+   text-align: center;
+   padding: 10px;
+}
+.box-principal button{
+   color: var(--cor-texto-invertido);
+   background-color: var(--cor-link);
+   padding: 8px 16px;
+   border-radius: 5px;
+   border: 1px solid var(--cor-borda-suave);
+   font-weight: bold;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   margin: 0 auto 20px;
+  
+}
+.box-principal button:hover{
+   background-color: var(--cor-link-hover);
+   
+}
+/*container right*/
+#container-right{
+   grid-area:right;
+   background-color: var(--cor-fundo-secundario);
+   padding: 20px;
+   margin: 0 auto;
+   border-radius: 5px;
+   display: flex;
+   gap: 20px;
+   flex-flow: column;
+}
+#container-right .box-right{
+   background-color: var(--cor-fundo-container);
+   border-radius: 5px;
+   border: 1px solid var(--cor-borda-destaque);
+   padding: 10px;
+}
+.box-right h2{
+   padding-bottom: 20px;
+   border-bottom: 1px solid var(--cor-borda-destaque);
+   margin-bottom: 10px;
+
+}
+.box-right ul{
+   display: flex;
+   gap: 10px;
+   flex-flow: row wrap;
+   justify-content: left;
+}
+.box-right input{
+   border: 1px solid var(--cor-borda-destaque);
+   border-radius: 3px;
+   width: 100%;
+   
+}
+.box-right button{
+    color: var(--cor-texto-invertido);
+   background-color: var(--cor-link);
+   padding: 8px 16px;
+   border-radius: 5px;
+   border: 1px solid var(--cor-borda-suave);
+   font-weight: bold;
+   cursor: pointer;
+   transition: all 0.3s ease;
+}
+.box-right button:hover{
+   background-color: var(--cor-link-hover);
+}
+/*Rodapé*/
+footer{
+   background-color: var(--cor-fundo-rodape);
+   padding: 20px;
+   color: var(--cor-texto-cabecalho);
+   border-top: 1px solid var(--cor-borda-destaque);
+
+}
+footer p{
+   text-align: center;
+}
+
+/*medias quiries*/
+@media screen and (min-width:768px) {
+   header{
+   
+   display: flex;
+   gap: 20px;
+   flex-flow:wrap  ;
+   justify-content: space-around;
+   }
+   #container-principal{
+   
+   grid-area: central;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   
+   }
+   #container-right{
+    flex-flow: row ;
+   }
+
+}
+@media screen and (min-width:992px) {
+   header{
+    justify-content: space-around;
+   }
+   header #logo{
+      width: 400px;
+   }
+   header #logo img{
+      width: 100%;
+   }
+   header #texto h1{
+      font-size: 2.3em;
+   }
+   header #texto p{
+      font-size: 1.3em;
+   }
+   #nav-menu ul{
+   justify-content: space-around;
+   
+   
+   }
+   #container{
+   grid-template-columns:auto 1fr 350px;
+   grid-template-areas: 'left central right';
+   gap: 10px;
+   justify-content: flex-start;
+   }
+   #container-menu-left{
+   height: 510px;   
+   grid-area: left;
+   display: flex;
+   gap: 10px;
+   flex-flow: column;
+   justify-content: flex-start;
+   align-items: flex-start;
+   align-content: flex-start;
+}
+   #container-menu-left ul{
+   
+   gap:10px;
+   flex-flow: column wrap;
+   align-items: flex-start;
+   
+   
+   }
+   #container-menu-left a{
+      font-size: 0.8em;
+   }
+
+
+   #container-principal{
+   
+   grid-area: central;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   
+   }
+   #container-right{
+    height:530px;  
+    grid-area: right;  
+    flex-flow: column ;
+    
+   
+   }
+  
+  
+  
+      
+  
+
+
+   
+}
